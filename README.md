@@ -1,23 +1,34 @@
-# Práctica 12: Módulo de Tiempo Real
+# Práctica 13: API Versioning y Swagger
 
-Esta práctica implementa la funcionalidad de Broadcasting en tiempo real utilizando Laravel Reverb para la gestión de eventos y Laravel Echo para la comunicación en el cliente (Frontend).
+# Descripción
 
-# Arquitectura Técnica
+Implementación de documentación interactiva mediante L5-Swagger (OpenAPI 3.0) y estrategia de versionado de API (/api/v1, /api/v2) en una aplicación Laravel. Este proyecto permite a los clientes consumir versiones específicas de la API manteniendo la compatibilidad retroactiva.  
 
-El sistema permite notificar al administrador sobre el estado del inventario y nuevos pedidos sin necesidad de recargar la página.
+# Tecnologías utilizadas
 
-- **Backend:** Laravel 11 + Sanctum (Autenticación).
-- **WebSockets:** Laravel Reverb (Servidor de sockets dedicado).
-- **Frontend:** Vue.js 3 + Laravel Echo.
-- **Gestión de Datos:** MariaDB.
+- **Backend:** Laravel 10/11
+- **Documentación:** L5-Swagger / OpenAPI 3.0
+- **Autenticación:** Laravel Sanctum
+- **Frontend:** Vue.js (con cliente Axios centralizado)
+- **Búsqueda:** MySQL Full-Text Search (en v2)
+
+# Funcionalidades implementadas
+
+- **Versionado:** Rutas organizadas bajo /api/v1 y /api/v2.
+- **Documentación interactiva:** Disponible en /api/documentation.
+- **Seguridad:** Autenticación vía tokens Bearer (Sanctum) integrada en Swagger. 
+- **CRUD Completo:** Documentación de productos (index, store, show, update, destroy). 
+- **Frontend:** Consumo de API centralizado mediante src/services/api.js
 
 
-## Configuración del Sistema
+# Instrucciones de instalación
 
-Para la puesta en marcha del módulo de broadcasting, se realizaron las siguientes configuraciones clave:
+- Clonar el repositorio.
+- Ejecutar composer install y npm install.
+- Configurar el archivo .env (asegurar VITE_API_VERSION=v1).
+- Generar la documentación:
+```bash
+php artisan l5-swagger:generate
+```
 
-- **Driver de Broadcast:** Configurado a BROADCAST_CONNECTION=reverb en el archivo .env.
-- **Canales Privados:** Definición de rutas en routes/channels.php con validación de roles basada en el modelo User.
-- **Seguridad:** Implementación de auth:sanctum para asegurar que solo usuarios con rol de administrador puedan suscribirse a canales sensibles.
-
-**Desarrollado por:** Jared Hernández González - Universidad Politécnica de Texcoco (UPTex) 
+**Desarrollado por:** Jesús Jared Hernández González - Universidad Politécnica de Texcoco (UPTex) 
